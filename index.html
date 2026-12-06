@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Manuel Sannicolò</title>
+		<meta
+			name="description"
+			content="Manuel Sannicolò: software, data and AI. Projects, experience and contacts." />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" />
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<div id="intro" aria-hidden="true">
+			<i></i><i></i>
+			<div class="core">
+				<svg viewBox="0 0 120 120">
+					<path class="m" pathLength="1" d="M28 90V32l32 34 32-34v58" />
+					<path class="c" pathLength="1" d="M2 28V2h26" />
+					<path class="c" pathLength="1" d="M92 2h26v26" />
+					<path class="c" pathLength="1" d="M118 92v26H92" />
+					<path class="c" pathLength="1" d="M28 118H2V92" />
+				</svg>
+				<div class="name">
+					<span style="animation-delay: 0.5s">M</span
+					><span style="animation-delay: 0.54s">a</span
+					><span style="animation-delay: 0.58s">n</span
+					><span style="animation-delay: 0.62s">u</span
+					><span style="animation-delay: 0.66s">e</span
+					><span style="animation-delay: 0.7s">l</span
+					><span style="animation-delay: 0.74s"> </span
+					><span style="animation-delay: 0.78s">S</span
+					><span style="animation-delay: 0.82s">a</span
+					><span style="animation-delay: 0.86s">n</span
+					><span style="animation-delay: 0.9s">n</span
+					><span style="animation-delay: 0.94s">i</span
+					><span style="animation-delay: 0.98s">c</span
+					><span style="animation-delay: 1.02s">o</span
+					><span style="animation-delay: 1.06s">l</span
+					><span style="animation-delay: 1.1s">ò</span>
+				</div>
+			</div>
+		</div>
+		<div id="cur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+		<header>
+			<div class="bar">
+				<strong>MS</strong>
+				<nav>
+					<a href="#plates" data-it="Targhe">Plates</a
+					><a href="#maps" data-it="HERE">HERE</a
+					><a href="#eval" data-it="Valutazione AI">AI evaluation</a
+					><a href="#certs" data-it="Attestati">Credentials</a
+					><a href="#beyond" data-it="Oltre il codice">Beyond code</a
+					><a href="#contact" data-it="Contatti">Contact</a>
+				</nav>
+				<div class="lang" role="group" aria-label="Language">
+					<button data-lang="en" aria-pressed="true">EN</button
+					><button data-lang="it" aria-pressed="false">IT</button>
+				</div>
+				<div id="progress"></div>
+			</div>
+		</header>
+		<main>
+			<section class="ch" id="hero" data-hold="0.7">
+				<div class="pin">
+					<div class="floor"></div>
+					<canvas id="name" class="full" aria-hidden="true"></canvas>
+					<h1 id="namefall">Manuel</h1>
+					<div class="inner">
+						<div class="herotext">
+							<div>
+								<p
+									class="big"
+									data-it="Software, dati e AI, con un occhio alle persone.">
+									Software, data and AI, with an eye on people.
+								</p>
+							</div>
+							<div>
+								<p
+									class="dim"
+									data-it="Sono Manuel, studente di Applied Computer Science and AI alla Sapienza di Roma. Mi piace trasformare domande in cose che funzionano.">
+									I'm Manuel, an Applied Computer Science and AI student at
+									Sapienza University of Rome. I like turning questions into
+									working things.
+								</p>
+								<div class="row" style="margin-top: 16px">
+									<a
+										class="btn primary"
+										href="#plates"
+										data-it="Inizia il viaggio"
+										>Start the journey</a
+									><a class="btn" href="#contact" data-it="Contattami"
+										>Get in touch</a
+									>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="plates" data-hold="6">
+				<div class="pin">
+					<canvas
+						id="gl"
+						role="img"
+						aria-label="3D simulation of a car approaching an access gate"></canvas
+					><canvas id="hud" aria-hidden="true"></canvas>
+					<div class="verify" id="verify">
+						<span data-it="Controllo autorizzazione">Authorization check</span>
+						<div><span>EF482GH</span><span></span></div>
+						<div id="regRow"><span>AB105CD</span><span></span></div>
+						<div><span>LM730NP</span><span></span></div>
+						<span class="verdictbig" id="decision"></span>
+					</div>
+					<p
+						id="nogl"
+						data-it="Questo dispositivo non fornisce WebGL, quindi la scena 3D non può partire. Il pannello qui sotto descrive comunque i passaggi.">
+						This device is not providing WebGL, so the 3D scene cannot run. The
+						panel below still walks through the steps.
+					</p>
+					<div class="inner">
+						<div class="scenehead">
+							<h2 data-it="Un cancello che legge le targhe">
+								A gate that reads license plates
+							</h2>
+							<div class="row" role="group" aria-label="Demo">
+								<button
+									id="okBtn"
+									aria-pressed="true"
+									data-it="Targa registrata">
+									Registered plate</button
+								><button
+									id="noBtn"
+									aria-pressed="false"
+									data-it="Targa sconosciuta">
+									Unknown plate
+								</button>
+							</div>
+						</div>
+						<div class="narr">
+							<h3 id="pTitle"></h3>
+							<p id="pText" aria-live="polite"></p>
+							<div class="rail" id="pRail"></div>
+						</div>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="details" data-hold="0.2">
+				<div class="pin">
+					<div class="inner">
+						<h2 data-it="Dietro le quinte">Under the hood</h2>
+						<p
+							class="dim"
+							data-it="Progetto scolastico di due persone, 2025–26. Ho sviluppato il sistema: riconoscimento, comunicazione, dati e interfaccia web.">
+							Two-person school project, 2025–26. I developed the system:
+							recognition, communication, data and web interface.
+						</p>
+						<div class="flow">
+							<div>
+								<b>Reader</b
+								><span data-it="Flusso video, rilevamento YOLO, OCR"
+									>Camera stream, YOLO detection, OCR</span
+								>
+							</div>
+							<div>
+								<b>MQTT</b
+								><span data-it="Messaggi che rendono i moduli indipendenti"
+									>Messages that keep modules independent</span
+								>
+							</div>
+							<div>
+								<b>Auth</b
+								><span data-it="Controllo duplicati, logica entrata e uscita"
+									>Duplicate control, entry and exit logic</span
+								>
+							</div>
+							<div>
+								<b>API and web</b
+								><span data-it="FastAPI, SQLite, pannello Flask"
+									>FastAPI, SQLite, Flask dashboard</span
+								>
+							</div>
+						</div>
+						<div class="cols">
+							<div>
+								<h3 data-it="Troppi duplicati">Too many duplicates</h3>
+								<p
+									data-it="La stessa auto veniva registrata a ogni fotogramma. Un controllo temporale lo risolve e dopo un riavvio ricostruisce lo stato dal database.">
+									The same car was logged on every frame. A time-window tracker
+									fixes it and rebuilds its state from the database after a
+									restart.
+								</p>
+							</div>
+							<div>
+								<h3 data-it="Moduli in conflitto">Modules colliding</h3>
+								<p
+									data-it="Più componenti usavano lo stesso file SQLite. Una REST API è diventata l'unico accesso ai dati.">
+									Several components were using the same SQLite file. A REST API
+									became the only way in to the data.
+								</p>
+							</div>
+							<div>
+								<h3 data-it="Com'è finito">How it ended</h3>
+								<p
+									data-it="Un prototipo con pannello, registro e statistiche che supera i 39 test del piano. L'azionamento di un cancello fisico era ancora da definire.">
+									A prototype with dashboard, access log and analytics that
+									passes the 39 tests in its plan. Driving a physical gate was
+									still to be defined.
+								</p>
+							</div>
+						</div>
+						<p class="mono">
+							Python, YOLOv8, OpenCV, Fast Plate OCR, Tesseract, MQTT, FastAPI,
+							Flask, SQLite, Google Calendar API, OAuth 2.0
+						</p>
+						<p>
+							<span
+								class="ph"
+								data-it="Da aggiungere: screenshot del pannello, video demo, link GitHub"
+								>To add: dashboard screenshots, demo video, GitHub link</span
+							>
+						</p>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="maps" data-hold="5">
+				<div class="pin">
+					<div class="inner">
+						<div>
+							<h2 class="herename">HERE <em>Technologies</em></h2>
+							<p
+								data-it="Esperienza professionale a Sofia, Bulgaria: trasformare siti aziendali in dati cartografici verificati.">
+								Professional experience in Sofia, Bulgaria: turning company
+								websites into verified map data.
+							</p>
+						</div>
+						<div class="herebody">
+							<div class="hereleft">
+								<div class="stagebox">
+									<div class="stg">
+										<h3 data-it="Fonti">Sources</h3>
+										<pre>restaurant chains
+banks and branches
+ATM locators
+<span class="good">about 70 international websites</span></pre>
+									</div>
+									<div class="stg">
+										<h3 data-it="Estrazione">Extraction</h3>
+										<pre>&lt;div class="branch"&gt;
+  &lt;h4&gt;<mark>Example Bank</mark>&lt;/h4&gt;
+  &lt;p&gt;<mark>via esempio,12 – ROMA</mark>&lt;/p&gt;
+  &lt;p&gt;<mark>tel: 06 / 000.00.00</mark>&lt;/p&gt;
+  &lt;p&gt;<mark>Mon-Fri 8.30/13.30</mark>&lt;/p&gt;</pre>
+									</div>
+									<div class="stg">
+										<h3 data-it="Dati grezzi">Raw data</h3>
+										<pre>
+★ EXAMPLE BANK ★ Centro
+via esempio,12 – ROMA
+Mon-Fri 8.30/13.30
+tel: 06 / 000.00.00
+Example Bank (Centro), V. Esempio 12
+41.0,-  12.0 ??</pre
+										>
+									</div>
+									<div class="stg">
+										<h3 data-it="Python e regex">Python and regex</h3>
+										<pre>
+PHONE = re.compile(r"\d[\d\s./]{6,}")
+HOURS = re.compile(
+  r"(\d{1,2})[.:](\d{2})/(\d{1,2})[.:](\d{2})")
+
+record["phone"] = clean(PHONE.search(raw))
+record["hours"] = clean(HOURS.search(raw))</pre
+										>
+									</div>
+									<div class="stg">
+										<h3 data-it="JSON strutturato">Structured JSON</h3>
+										<pre>
+{
+  "name": "Example Bank Centro",
+  "street": "Via Esempio 12",
+  "city": "Roma",
+  "phone": "+39 06 0000000",
+  "hours": "Mo-Fr 08:30-13:30",
+  "lat": 12.50, "lon": 41.90
+}</pre
+										>
+									</div>
+									<div class="stg">
+										<h3 data-it="Validazione">Validation</h3>
+										<pre><span class="warn">duplicate  "Example Bank (Centro)"</span>
+<span class="good">merged into 1 record</span>
+<span class="warn">lat 12.50, lon 41.90 not in Roma</span>
+<span class="good">swapped: lat 41.90, lon 12.50</span>
+<span class="warn">phone format inconsistent</span>
+<span class="good">normalised: +39 06 0000000</span></pre>
+									</div>
+									<div class="stg">
+										<h3 data-it="Sulla mappa">On the map</h3>
+										<pre>verified records become places
+
+data meant to update and improve
+HERE maps and geographic databases
+
+<span class="good">format ok   duplicates ok   location ok</span></pre>
+									</div>
+								</div>
+								<div class="rail" id="hRail"></div>
+								<div class="facts">
+									<span
+										><b id="count">0</b
+										><span data-it="siti, circa">websites, about</span></span
+									><span
+										><b>10</b
+										><span data-it="al giorno, circa"
+											>a day, roughly</span
+										></span
+									><span>Python, regex, JSON</span>
+								</div>
+								<p
+									class="dim"
+									style="font-size: 12px; color: #7fa0a2"
+									data-it="Dati e punti sulla mappa inventati. Non è una pagina ufficiale HERE.">
+									Invented sample data and map points. Not an official HERE
+									page.
+								</p>
+								<p>
+									<span class="ph" data-it="Da completare: ruolo e date"
+										>To fill in: role and dates</span
+									>
+								</p>
+							</div>
+							<div class="mapwrap">
+								<canvas
+									id="map"
+									class="full"
+									role="img"
+									aria-label="Data flowing from websites to a world map"></canvas>
+							</div>
+						</div>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="eval" data-hold="3.5">
+				<div class="pin">
+					<div class="inner">
+						<div>
+							<h2 data-it="Come valuto una risposta AI">
+								How I check an AI answer
+							</h2>
+							<p
+								class="dim"
+								data-it="Circa 1.000 task di valutazione e annotazione. Ho giudicato output di modelli secondo linee guida; non ho creato né addestrato i modelli. L'esempio è inventato.">
+								About 1,000 evaluation and annotation tasks. I judged model
+								outputs against guidelines; I did not build or train the models.
+								The example is invented.
+							</p>
+						</div>
+						<div
+							class="prompt"
+							data-it="Richiesta: «Spiega in una frase cos’è un indice di database. Non usare analogie.»">
+							Prompt: “In one sentence, explain what a database index does.
+							Don’t use analogies.”
+						</div>
+						<div class="lab2">
+							<div class="card">
+								<b data-it="Risposta dell’AI">AI response</b>
+								<p class="typed" id="typed"></p>
+								<div class="ref" id="ref">
+									<b data-it="Riferimento">Reference</b>
+									<p
+										data-it="Una struttura aggiuntiva che trova le righe senza leggere tutta la tabella, al costo di spazio e scritture più lente.">
+										An extra data structure that finds rows without scanning the
+										whole table, at the cost of storage and slower writes.
+									</p>
+								</div>
+							</div>
+							<div class="card">
+								<ul class="crit" id="crit">
+									<li>
+										<span data-it="Rispetto delle istruzioni"
+											>Instruction following</span
+										><span class="badge"></span><small></small>
+									</li>
+									<li>
+										<span data-it="Accuratezza">Factual accuracy</span
+										><span class="badge"></span><small></small>
+									</li>
+									<li>
+										<span data-it="Completezza">Completeness</span
+										><span class="badge"></span><small></small>
+									</li>
+									<li>
+										<span data-it="Pertinenza">Relevance</span
+										><span class="badge"></span><small></small>
+									</li>
+									<li>
+										<span data-it="Qualità">Output quality</span
+										><span class="badge"></span><small></small>
+									</li>
+								</ul>
+								<p class="final" id="final"></p>
+							</div>
+						</div>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="turn" data-hold="0.3">
+				<div class="pin">
+					<div class="inner">
+						<h2 data-it="Tocca a te: quale risposta è migliore?">
+							Your turn: which answer is better?
+						</h2>
+						<div class="answers">
+							<button data-good="0">
+								<b>A</b
+								><span
+									data-it="È come l’indice di un libro: ti porta subito alla pagina giusta."
+									>It is like the index of a book: it takes you straight to the
+									right page.</span
+								></button
+							><button data-good="1">
+								<b>B</b
+								><span
+									data-it="È una struttura dati aggiuntiva che permette di trovare le righe senza leggere tutta la tabella."
+									>It is an extra data structure that lets the database find
+									rows without scanning the whole table.</span
+								>
+							</button>
+						</div>
+						<p id="verdict" aria-live="polite"></p>
+						<div class="mods">
+							<div class="mod">
+								<svg
+									viewBox="0 0 100 60"
+									aria-hidden="true"
+									fill="none"
+									stroke="#93A39B"
+									stroke-width="2">
+									<path d="M8 12h84M8 24h66M8 36h76M8 48h40" />
+									<path d="M8 24h30" stroke="#C6F94A" stroke-width="5" /></svg
+								><b data-it="Testo">Text</b
+								><span class="dim" data-it="Istruzioni, accuratezza"
+									>Instructions, accuracy</span
+								>
+							</div>
+							<div class="mod">
+								<svg
+									viewBox="0 0 100 60"
+									aria-hidden="true"
+									fill="none"
+									stroke="#93A39B"
+									stroke-width="2">
+									<rect x="8" y="6" width="84" height="48" />
+									<path d="M12 48l22-22 16 14 14-10 24 18" />
+									<rect
+										x="24"
+										y="18"
+										width="30"
+										height="28"
+										stroke="#C6F94A" /></svg
+								><b data-it="Immagini">Image</b
+								><span class="dim" data-it="Contenuto e richiesta"
+									>Content against request</span
+								>
+							</div>
+							<div class="mod">
+								<svg
+									viewBox="0 0 100 60"
+									aria-hidden="true"
+									fill="none"
+									stroke="#93A39B"
+									stroke-width="2">
+									<path d="M8 26v8" />
+									<path d="M14 21v18" />
+									<path d="M20 14v32" />
+									<path d="M26 23v14" />
+									<path d="M32 10v40" />
+									<path d="M38 18v24" />
+									<path d="M44 8v44" stroke="#C6F94A" />
+									<path d="M50 15v30" stroke="#C6F94A" />
+									<path d="M56 22v16" stroke="#C6F94A" />
+									<path d="M62 12v36" stroke="#C6F94A" />
+									<path d="M68 20v20" />
+									<path d="M74 25v10" />
+									<path d="M80 16v28" />
+									<path d="M86 22v16" />
+									<path d="M92 27v6" /></svg
+								><b data-it="Audio">Audio</b
+								><span class="dim" data-it="Fedeltà e chiarezza"
+									>Fidelity and clarity</span
+								>
+							</div>
+							<div class="mod">
+								<svg
+									viewBox="0 0 100 60"
+									aria-hidden="true"
+									fill="none"
+									stroke="#93A39B"
+									stroke-width="2">
+									<path d="M6 14h28v32H6zM36 14h28v32H36zM66 14h28v32H66z" />
+									<circle cx="20" cy="34" r="6" />
+									<circle cx="50" cy="28" r="6" />
+									<circle cx="80" cy="22" r="6" stroke="#C6F94A" /></svg
+								><b data-it="Video">Video</b
+								><span class="dim" data-it="Sequenza e coerenza"
+									>Sequence and consistency</span
+								>
+							</div>
+							<div class="mod">
+								<svg
+									viewBox="0 0 100 60"
+									aria-hidden="true"
+									fill="none"
+									stroke="#93A39B"
+									stroke-width="2">
+									<rect x="8" y="8" width="84" height="12" rx="6" />
+									<path d="M12 32h60M12 42h74M12 52h50" />
+									<path d="M80 28l5 5 9-9" stroke="#C6F94A" /></svg
+								><b data-it="Web">Web</b
+								><span class="dim" data-it="Fonti e fatti"
+									>Sources and facts</span
+								>
+							</div>
+						</div>
+						<p>
+							<span class="ph" data-it="Da completare: periodo e piattaforme"
+								>To fill in: dates and platforms</span
+							>
+						</p>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="lab" data-hold="0.4">
+				<div class="pin">
+					<div class="inner">
+						<span class="status" data-it="Idea, non ancora costruita"
+							>Idea, not built yet</span
+						>
+						<h2 data-it="La tecnologia può aiutarci a capirci?">
+							Can technology help us understand ourselves?
+						</h2>
+						<p
+							data-it="Voglio costruire un’app che usi l’AI, e magari dati wearable, per riconoscere schemi in emozioni e comportamenti. Un supporto alla consapevolezza che non sostituisce uno psicologo.">
+							Next I want to build an app that uses AI, and maybe wearable data,
+							to spot patterns in emotions and behavior. A support for
+							self-awareness that does not replace a psychologist.
+						</p>
+						<canvas id="wave" aria-hidden="true"></canvas>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="certs" data-hold="0.9">
+				<div class="pin">
+					<div class="inner">
+						<h2 data-it="Attestati e studi">Credentials</h2>
+						<div class="edu">
+							<div>
+								<h3 data-it="Sapienza, oggi">Sapienza, now</h3>
+								<p
+									class="dim"
+									data-it="Applied Computer Science and Artificial Intelligence, in inglese.">
+									Applied Computer Science and Artificial Intelligence, taught
+									in English.
+								</p>
+							</div>
+							<div>
+								<h3 data-it="100 e lode">100 cum laude</h3>
+								<p
+									class="dim"
+									data-it="ITT Guglielmo Marconi, Rovereto. Informatica e Big Data.">
+									ITT Guglielmo Marconi, Rovereto. Computer Science and Big
+									Data.
+								</p>
+							</div>
+							<div>
+								<h3 data-it="Strumenti">Daily tools</h3>
+								<p class="dim">
+									Python, Java, JavaScript, HTML, CSS, SQL, React
+								</p>
+							</div>
+						</div>
+						<div class="creds">
+							<div class="cred">
+								<div class="face">
+									<b data-it="Inglese C1">C1 Advanced English</b
+									><span class="org" data-it="Cambridge">Cambridge</span
+									><span
+										class="sk"
+										data-it="Lettura, scrittura, ascolto, parlato"
+										>Reading, writing, listening, speaking</span
+									>
+								</div>
+							</div>
+							<div class="cred">
+								<div class="face">
+									<b data-it="CCNA">CCNA</b
+									><span class="org" data-it="Cisco">Cisco</span
+									><span
+										class="sk"
+										data-it="Reti, connettività IP, basi di sicurezza"
+										>Networking, IP connectivity, security basics</span
+									>
+								</div>
+							</div>
+							<div class="cred">
+								<div class="face">
+									<b data-it="Linux Essentials">Linux Essentials</b
+									><span class="org" data-it="Ente da confermare"
+										>Issuer to confirm</span
+									><span class="sk" data-it="Riga di comando, file, permessi"
+										>Command line, files, permissions</span
+									>
+								</div>
+							</div>
+							<div class="cred">
+								<div class="face">
+									<b data-it="EUCIP IT Administrator">EUCIP IT Administrator</b
+									><span class="org" data-it="AICA, da confermare"
+										>AICA, to confirm</span
+									><span
+										class="sk"
+										data-it="Hardware, sistemi operativi, LAN, sicurezza"
+										>Hardware, operating systems, LAN, security</span
+									>
+								</div>
+							</div>
+							<div class="cred">
+								<div class="face">
+									<b data-it="ICDL Standard">ICDL Standard</b
+									><span class="org" data-it="ICDL, da confermare"
+										>ICDL, to confirm</span
+									><span
+										class="sk"
+										data-it="Documenti, fogli di calcolo, strumenti online"
+										>Documents, spreadsheets, online tools</span
+									>
+								</div>
+							</div>
+							<div class="cred">
+								<div class="face">
+									<b data-it="Tedesco B1">German B1</b
+									><span class="org" data-it="Ente da aggiungere"
+										>Issuer to add</span
+									><span class="sk" data-it="Comunicazione quotidiana"
+										>Everyday communication</span
+									>
+								</div>
+							</div>
+							<div class="cred">
+								<div class="face">
+									<b data-it="Graphic design">Graphic design</b
+									><span class="org" data-it="Grafigata">Grafigata</span
+									><span class="sk" data-it="Composizione, tipografia, colore"
+										>Composition, typography, color</span
+									>
+								</div>
+							</div>
+							<div class="cred">
+								<div class="face">
+									<b data-it="Link agli attestati">Credential links</b
+									><span
+										class="sk"
+										data-it="Se li mandi, ogni carta diventa cliccabile."
+										>Send them and each card becomes clickable.</span
+									>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="lead" data-hold="1.4">
+				<div class="pin">
+					<div class="inner">
+						<div>
+							<h2 data-it="Mi piace prendermi responsabilità">
+								I like taking responsibility
+							</h2>
+							<p data-it="Ruoli in cui altre persone contavano su di me.">
+								Roles where other people counted on me.
+							</p>
+						</div>
+						<div class="route">
+							<div class="mile">
+								<h3 data-it="Rappresentare">Representing</h3>
+								<ul>
+									<li data-it="Rappresentante d’istituto">
+										Student representative for the whole school
+									</li>
+									<li data-it="Rappresentante di classe">
+										Class representative
+									</li>
+									<li data-it="Componente dell’organo di garanzia">
+										Member of the school guarantee board
+									</li>
+									<li
+										data-it="Rappresentante scolastico in un progetto del Centro per la Cooperazione Internazionale di Rovereto">
+										School representative in a project of the Center for
+										International Cooperation, Rovereto
+									</li>
+								</ul>
+							</div>
+							<div class="mile">
+								<h3 data-it="Guidare">Leading</h3>
+								<ul>
+									<li
+										data-it="Presidente della cooperativa formativa scolastica">
+										President of the school’s training cooperative
+									</li>
+									<li data-it="Responsabile di centro di colonia, Sportivando">
+										Summer camp site manager, Sportivando
+									</li>
+								</ul>
+							</div>
+							<div class="mile">
+								<h3 data-it="Dare tempo">Giving time</h3>
+								<ul>
+									<li data-it="Volontariato al Torneo della Pace">
+										Volunteer at Torneo della Pace
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="langs" data-hold="1">
+				<div class="pin">
+					<div class="inner">
+						<h2 data-it="Tre modi di salutare">Three ways to say hello</h2>
+						<div>
+							<div class="tongue">
+								<span class="word">Ciao</span>
+								<div class="level">
+									<b data-it="Italiano">Italian</b
+									><span class="dim" data-it="Madrelingua">Native</span>
+								</div>
+							</div>
+							<div class="tongue">
+								<span class="word">Hello</span>
+								<div class="level">
+									<b data-it="Inglese">English</b
+									><span class="dim" data-it="C1, avanzato">C1, advanced</span>
+								</div>
+							</div>
+							<div class="tongue">
+								<span class="word">Hallo</span>
+								<div class="level">
+									<b data-it="Tedesco">German</b
+									><span class="dim" data-it="B1, intermedio"
+										>B1, intermediate</span
+									>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="beyond" data-hold="0">
+				<div class="pin">
+					<div class="inner">
+						<div class="strip" id="strip">
+							<div class="say">
+								<p class="say word2" data-it="Oltre il codice">
+									Beyond the code
+								</p>
+								<p
+									data-it="Mi attira ciò che mi porta fuori dalla zona di comfort. Continua a scorrere.">
+									I’m drawn to whatever takes me out of my comfort zone. Keep
+									scrolling.
+								</p>
+							</div>
+							<figure
+								class="shot"
+								style="--w: min(300px, 68vw); --h: min(400px, 52vh)">
+								<div class="img">
+									<svg
+										viewBox="0 0 400 300"
+										preserveAspectRatio="xMidYMid slice"
+										aria-hidden="true">
+										<rect width="400" height="300" fill="#C9B79C" />
+										<circle cx="90" cy="80" r="38" fill="#F3EBDD" />
+										<path
+											d="M0 200L110 120L210 210L300 140L400 190V300H0Z"
+											fill="#8C6E54" />
+										<path
+											d="M0 250Q120 200 220 255T400 235V300H0Z"
+											fill="#3F4A3C" /></svg
+									><span data-it="Foto da aggiungere">Photo to add</span>
+								</div>
+								<figcaption data-it="Io. Qui va un ritratto.">
+									Me. A portrait goes here.
+								</figcaption>
+							</figure>
+							<figure
+								class="shot"
+								style="--w: min(560px, 80vw); --h: min(370px, 46vh)">
+								<div class="img">
+									<svg
+										viewBox="0 0 400 300"
+										preserveAspectRatio="xMidYMid slice"
+										aria-hidden="true">
+										<rect width="400" height="300" fill="#9DB4BF" />
+										<circle cx="145" cy="98" r="38" fill="#F3EBDD" />
+										<path
+											d="M0 194L110 129L210 205L300 144L400 190V300H0Z"
+											fill="#4E6E81" />
+										<path
+											d="M0 250Q120 208 220 255T400 235V300H0Z"
+											fill="#22333B" /></svg
+									><span data-it="Foto da aggiungere">Photo to add</span>
+								</div>
+								<figcaption
+									data-it="Viaggiare: posti nuovi, punti di vista nuovi.">
+									Travelling: new places, new points of view.
+								</figcaption>
+							</figure>
+							<p
+								class="say word2"
+								data-it="Curioso di come le persone pensano, decidono e si legano.">
+								Curious about how people think, decide and connect.
+							</p>
+							<figure
+								class="shot"
+								style="--w: min(340px, 70vw); --h: min(440px, 56vh)">
+								<div class="img">
+									<svg
+										viewBox="0 0 400 300"
+										preserveAspectRatio="xMidYMid slice"
+										aria-hidden="true">
+										<rect width="400" height="300" fill="#E0A878" />
+										<circle cx="200" cy="116" r="38" fill="#F3EBDD" />
+										<path
+											d="M0 188L110 138L210 200L300 148L400 190V300H0Z"
+											fill="#A4553A" />
+										<path
+											d="M0 250Q120 216 220 255T400 235V300H0Z"
+											fill="#47261E" /></svg
+									><span data-it="Foto da aggiungere">Photo to add</span>
+								</div>
+								<figcaption data-it="Conoscere persone.">
+									Meeting people.
+								</figcaption>
+							</figure>
+							<figure
+								class="shot"
+								style="--w: min(460px, 76vw); --h: min(300px, 40vh)">
+								<div class="img">
+									<svg
+										viewBox="0 0 400 300"
+										preserveAspectRatio="xMidYMid slice"
+										aria-hidden="true">
+										<rect width="400" height="300" fill="#B7C4A1" />
+										<circle cx="255" cy="80" r="38" fill="#F3EBDD" />
+										<path
+											d="M0 182L110 147L210 195L300 152L400 190V300H0Z"
+											fill="#6B7F52" />
+										<path
+											d="M0 250Q120 224 220 255T400 235V300H0Z"
+											fill="#2F3B2A" /></svg
+									><span data-it="Foto da aggiungere">Photo to add</span>
+								</div>
+								<figcaption data-it="Allenarmi.">Training.</figcaption>
+							</figure>
+							<figure
+								class="shot"
+								style="--w: min(380px, 72vw); --h: min(380px, 50vh)">
+								<div class="img">
+									<svg
+										viewBox="0 0 400 300"
+										preserveAspectRatio="xMidYMid slice"
+										aria-hidden="true">
+										<rect width="400" height="300" fill="#CDBFD4" />
+										<circle cx="310" cy="98" r="38" fill="#F3EBDD" />
+										<path
+											d="M0 176L110 156L210 190L300 156L400 190V300H0Z"
+											fill="#7A6788" />
+										<path
+											d="M0 250Q120 232 220 255T400 235V300H0Z"
+											fill="#35293F" /></svg
+									><span data-it="Foto da aggiungere">Photo to add</span>
+								</div>
+								<figcaption data-it="Sofia, dove ho lavorato con HERE.">
+									Sofia, where I worked with HERE.
+								</figcaption>
+							</figure>
+						</div>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="contact" data-hold="0.5">
+				<div class="pin">
+					<canvas id="field" aria-hidden="true"></canvas>
+					<div class="inner">
+						<h2 data-it="Costruiamo qualcosa.">Let’s build something.</h2>
+						<p
+							style="font-size: 1.15rem; font-weight: 600"
+							data-it="Recruiter, azienda, collaboratore o cliente: se hai uno stage, un lavoro o un progetto in software e AI, scrivimi.">
+							Recruiter, company, collaborator or client: if you have an
+							internship, a job or a project in software and AI, write to me.
+						</p>
+						<button class="cta" id="copy">Copy my email</button>
+						<p class="mail">sannicolomanuel@gmail.com</p>
+						<div class="row">
+							<a
+								class="btn"
+								href="mailto:sannicolomanuel@gmail.com"
+								data-it="Apri nella tua posta"
+								>Open in your mail app</a
+							><a
+								class="btn"
+								href="https://www.linkedin.com/in/manuel-sannicolo/"
+								target="_blank"
+								rel="noopener"
+								>LinkedIn</a
+							><a
+								class="btn"
+								href="https://www.instagram.com/manuel_sannicolo/"
+								target="_blank"
+								rel="noopener"
+								>Instagram @manuel_sannicolo</a
+							>
+						</div>
+						<p style="font-size: 13px">Manuel Sannicolò, 2026</p>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+		</main>
+		<script src="js/01-core.js" defer></script>
+		<script src="js/02-scenes.js" defer></script>
+		<script src="js/03-plates-3d.js" defer></script>
+		<script src="js/04-main.js" defer></script>
+	</body>
+</html>
