@@ -168,7 +168,7 @@ function overlay(p,x,VP,w,h){const g=h2d;
  const det=seg(p,.14,.19)*(1-seg(p,.42,.47));
  if(det>0){const pts=[];for(const a of[-2.35,2.35])for(const b of[.02,1.5])for(const c of[-1.05,1.05]){const s=proj([x+a,b,c]);if(s)pts.push(s)}
   const xs=pts.map(s=>s[0]),ys=pts.map(s=>s[1]),X=Math.min(...xs),Y=Math.min(...ys),W=Math.max(...xs)-X,H=Math.max(...ys)-Y,k=(1-det)*40;
-  corners(X-k,Y-k,W+2*k,H+2*k,18,'#C6F94A',det);tag(T('vehicle: car','veicolo: auto'),X,Math.max(Y-6,128),det)}
+  corners(X-k,Y-k,W+2*k,H+2*k,18,'#C6F94A',det);tag(T('vehicle: car','veicolo: auto'),X,Math.max(Y-6,w<700?205:178),det)}
  const q=[[.31,.605],[-.31,.605],[-.31,.46],[.31,.46]].map(([z,y])=>proj([x+2.345,y,z]));
  const loc=seg(p,.38,.44)*(1-seg(p,.69,.73));
  if(loc>0&&q.every(Boolean)){

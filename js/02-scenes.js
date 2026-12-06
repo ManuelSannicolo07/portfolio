@@ -109,3 +109,8 @@ SC.beyond=(p,info)=>{const s=$('#strip');if(flat)return;const c=chapters.find(x=
   for(let x=s/2;x<w;x+=s)for(let y=s/2;y<h;y+=s){const a=Math.atan2(ty-y,tx-x),near=clamp(1-Math.hypot(tx-x,ty-y)/360),side=clamp((x/w-.35)*1.8);
    g.globalAlpha=(.07+near*.6)*Math.max(side,near*.3);g.beginPath();const L=5+near*13;g.moveTo(x-Math.cos(a)*L,y-Math.sin(a)*L);g.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L);g.stroke()}
   g.globalAlpha=1}})();
+
+/* education: the diploma counts up, the path extends to the university, the three fields converge */
+SC.education=(p)=>{const n=seg(p,0,.2),setv=(sel,k,v)=>$(sel).style.setProperty(k,v.toFixed(3));
+ $('#edNum').textContent=Math.round(100*n);setv('#edRing','--o',1-n);setv('#edStamp','--s',seg(p,.2,.27));
+ setv('#edPast','--r',seg(p,-.1,.1));setv('#edpath','--d',seg(p,.25,.58));setv('#edNow','--r',seg(p,.48,.64));setv('#edPillars','--q',seg(p,.64,.84))};

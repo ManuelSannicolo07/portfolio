@@ -154,8 +154,32 @@ nav a:hover{color:var(--ink)}nav a.on{color:var(--bg);background:var(--lime)}
 .face b{font:700 1.15rem/1.1 var(--display)}
 .face .org{color:var(--lime);font-size:13px}
 .face .sk{color:var(--dim);font-size:13px;margin-top:auto}
-.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;font-size:15px}
-.edu div{border-left:2px solid var(--lime);padding-left:12px}
+
+/* education */
+#education .pin{background:linear-gradient(170deg,#101823,var(--bg) 62%)}
+#education .inner{justify-content:center;gap:26px}
+.edpath{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:44px;padding-top:36px}
+.edpath::before,.edpath::after{content:"";position:absolute;left:0;top:10px;height:3px;width:100%;background:var(--line)}
+.edpath::after{background:var(--lime);transform:scaleX(var(--d,1));transform-origin:left}
+.edcol{position:relative;display:flex;flex-direction:column;gap:12px;opacity:calc(.12 + .88*var(--r,1));transform:translateY(calc((1 - var(--r,1))*34px))}
+.edcol::before{content:"";position:absolute;top:-34px;left:0;width:15px;height:15px;background:var(--lime);transform:rotate(45deg);z-index:1}
+.edcol.now::before{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,249,74,.55)}100%{box-shadow:0 0 0 16px rgba(198,249,74,0)}}
+.when{font-size:14px;color:var(--lime)}
+.edname{font-size:clamp(2.6rem,min(7.4vw,11vh),6rem);font-weight:800;line-height:.95}
+.seal{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{position:relative;width:min(150px,22vh);aspect-ratio:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:5}
+.ring .rt{stroke:var(--line)}.ring .rp{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--o,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(2.2rem,min(5vw,8vh),3.6rem) var(--display);letter-spacing:-.03em}
+.stamp{border:2px solid var(--lime);color:var(--lime);padding:6px 12px;border-radius:4px;font:800 clamp(1.1rem,2.4vw,1.5rem) var(--display);opacity:var(--s,0);transform:rotate(-6deg) scale(calc(1.8 - .8*var(--s,0)))}
+.pillars{display:flex;flex-wrap:wrap;gap:10px;position:relative;padding-bottom:16px}
+.pillars::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--lime);transform:scaleX(var(--q,1));transform-origin:left}
+.pl{border:1px solid var(--line);border-radius:4px;padding:9px 14px;font-weight:600;background:var(--panel);opacity:var(--q,1);transform:translateX(calc((1 - var(--q,1))*var(--dx)))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-size:14px}
+.edclose{font-size:1.05rem}
+.edhead h2{margin-bottom:8px}
 
 /* leadership */
 #lead .pin{background:var(--lime);color:var(--bg)}
@@ -210,8 +234,12 @@ nav a:hover{color:var(--ink)}nav a.on{color:var(--bg);background:var(--lime)}
  .stagebox{height:215px;flex:none;min-height:0}
  .creds{grid-template-columns:repeat(2,minmax(0,1fr))}
  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
- .cols,.edu,.route{grid-template-columns:minmax(0,1fr)}
+ .cols,.route{grid-template-columns:minmax(0,1fr)}
  .route{padding:0 0 0 28px;gap:14px}
+ .edpath{grid-template-columns:minmax(0,1fr);padding:0 0 0 28px;gap:26px}
+ .edpath::before,.edpath::after{left:5px;top:0;width:3px;height:100%}
+ .edpath::after{transform:scaleY(var(--d,1));transform-origin:top}
+ .edcol::before{left:-29px;top:8px}
  .route::before,.route::after{left:5px;top:0;width:3px;height:100%}
  .route::after{transform:scaleY(var(--d,1));transform-origin:top}
  .mile::before{left:-29px;top:6px}
@@ -219,6 +247,7 @@ nav a:hover{color:var(--ink)}nav a.on{color:var(--bg);background:var(--lime)}
  .answers{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
+ #education .inner{gap:14px}.edname{font-size:2.5rem}.ring{width:96px}.seal{gap:12px}.edpath{gap:18px}.edcol{gap:8px}
  .bar strong{display:none}.bar{padding-left:5px;gap:6px}
  .inner{padding-top:66px;gap:14px}
  .verify{right:12px;top:30%;font-size:11px}
