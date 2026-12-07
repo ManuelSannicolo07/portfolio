@@ -9,19 +9,24 @@ const STEPS=[
  [['Locate the plate','Localizza la targa'],['A second model isolates the license plate inside the vehicle.','Un secondo modello isola la targa all’interno del veicolo.']],
  [['Read it','Lettura'],['OCR extracts seven characters. Italian plates follow letters, digits, letters, so each position corrects look-alikes.','L’OCR estrae sette caratteri. Le targhe italiane sono lettere, numeri, lettere: ogni posizione corregge i simili.']],
  [['Verify','Verifica'],['The result travels over MQTT. Duplicates are skipped and the database is queried through a REST API.','Il risultato viaggia via MQTT. I duplicati vengono scartati e il database è interrogato tramite REST API.']],
- [['Gate','Cancello'],['The decision becomes a gate command and a log entry. The motion here is a simulation.','La decisione diventa un comando al cancello e una riga di registro. Qui il movimento è simulato.']]];
-const AT=[0,.14,.38,.52,.70,.82];
+ [['Gate','Cancello'],['The decision becomes a gate command. The motion here is a simulation.','La decisione diventa un comando al cancello. Qui il movimento è simulato.']],
+ [['Record','Registrazione'],['Every pass is saved in the database with plate, time, result and entry or exit. The web dashboard turns this history into statistics.','Ogni passaggio viene salvato nel database con targa, orario, esito ed evento. Il pannello web trasforma questo storico in statistiche.']]];
+const AT=[0,.14,.38,.52,.70,.82,.91];
 let ok=true,last='',step=-1,P=0;
-const rail=$('#pRail');STEPS.forEach((s,i)=>{const b=document.createElement('button');rail.append(b);b.onclick=()=>goTo('plates',i<5?AT[i]+.09:.97)});
+const rail=$('#pRail');STEPS.forEach((s,i)=>{const b=document.createElement('button');rail.append(b);b.onclick=()=>goTo('plates',i<5?AT[i]+.09:i===5?.87:.98)});
 function narr(i){if(i===step)return;step=i;$('#pTitle').textContent=T(...STEPS[i][0]);$('#pText').textContent=T(...STEPS[i][1]);
  $$('#pRail button').forEach((b,k)=>{b.classList.toggle('on',k<=i);b.setAttribute('aria-label',T(...STEPS[k][0]))})}
 function overlayState(p){
  narr(AT.filter(a=>p>=a).length-1);
- const v=$('#verify'),a=seg(p,.70,.75)*(1-seg(p,.93,.97));v.style.opacity=a;v.style.transform=`translateX(${(1-a)*40}px)`;
+ const v=$('#verify'),a=seg(p,.70,.75)*(1-seg(p,.89,.92));v.style.opacity=a;v.style.transform=`translateX(${(1-a)*40}px)`;
  const rows=v.querySelectorAll('div'),scan=Math.floor(clamp((p-.72)/.08)*3),done=p>=.80;
  rows.forEach((r,i)=>{r.classList.toggle('scan',!done&&p>.72&&i===Math.min(2,scan));r.classList.toggle('hit',done&&ok&&i===1);r.lastElementChild.textContent=done&&ok&&i===1?T('found','trovata'):''});
  $('#decision').textContent=done?(ok?T('Access granted','Accesso consentito'):T('Access denied','Accesso negato')):T('Searching','Ricerca');
  $('#decision').style.color=done?(ok?'#C6F94A':'#FF6B5E'):'#93A39B';
+ const lg=$('#logpanel'),la=seg(p,.91,.955);lg.style.opacity=la;lg.style.transform=`translateY(${(1-la)*24}px)`;
+ $('#lplate').textContent=ok?'AB105CD':'XY000ZZ';$('#lstat').textContent=ok?T('authorized','autorizzato'):T('not authorized','non autorizzato');$('#levt').textContent=T('entry','entrata');
+ $('#logpanel .new').style.setProperty('--o',seg(p,.92,.95));
+ const H=[.3,.5,.4,.7,.9,.6,.45,.8,.55,.35,.5,.25];$$('#lbars i').forEach((b,k)=>{b.style.setProperty('--h',(H[k]*seg(p,.93+k*.003,.96+k*.003)).toFixed(3));b.classList.toggle('hot',k===4)});
 }
 const setOk=v=>{ok=v;last='';$('#okBtn').setAttribute('aria-pressed',v);$('#noBtn').setAttribute('aria-pressed',!v);plateTex&&paintPlate()};
 $('#okBtn').onclick=()=>setOk(true);$('#noBtn').onclick=()=>setOk(false);

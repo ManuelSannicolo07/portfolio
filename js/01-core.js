@@ -53,9 +53,10 @@ function frame(time,dt){
   else if(c.id!=='plates')c.inner.style.transform=inn>0.001?`translateY(${inn*60}px)`:'';
   if(SC[c.id])SC[c.id](c.sp,{enter,cover,local,hold:c.hold},time);
  }
+ {const lt=['eval','lead','beyond','contact'].includes(current);if(lt!==frame.lt){frame.lt=lt;$('#screen').style.opacity=lt?.3:1}}
  const max=document.documentElement.scrollHeight-VH;
  $('#progress').style.transform=`scaleX(${max>0?y/max:0})`;
- const group={details:'plates',turn:'eval',lab:'eval',lead:'certs',langs:'certs'}[current]||current;
+ const group={details:'plates',stats:'plates',turn:'eval',lab:'eval',lead:'certs',langs:'certs'}[current]||current;
  $$('nav a').forEach(a=>{const on=a.hash==='#'+group;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);
   if(on){const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}});
 }

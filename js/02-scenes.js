@@ -92,7 +92,7 @@ SC.details=(p,i,time)=>{const on=Math.floor(time/900)%4;$$('.flow div').forEach(
 SC.beyond=(p,info)=>{const s=$('#strip');if(flat)return;const c=chapters.find(x=>x.id==='beyond');
  const x=clamp((info.local-VH*.1)/(c.across*1.05||1))*c.across;s.style.transform=`translate3d(${-x}px,0,0)`;
  $$('.shot').forEach(f=>{const r=f.getBoundingClientRect(),k=Math.max(-1,Math.min(1,(r.left+r.width/2-innerWidth/2)/innerWidth));
-  f.querySelector('svg').style.transform=`translateX(${-k*9}%)`;f.style.transform=`translateY(${k*k*22}px) scale(${1-Math.abs(k)*.07})`})};
+  f.querySelector('svg,img,video').style.transform=`translateX(${-k*9}%)`;f.style.transform=`translateY(${k*k*22}px) scale(${1-Math.abs(k)*.07})`})};
 
 /* the idea: a signal that calms or stirs with the pointer */
 (()=>{const c=$('#wave'),g=c.getContext('2d');let amp=.5,want=.5;
@@ -113,4 +113,27 @@ SC.beyond=(p,info)=>{const s=$('#strip');if(flat)return;const c=chapters.find(x=
 /* education: the diploma counts up, the path extends to the university, the three fields converge */
 SC.education=(p)=>{const n=seg(p,0,.2),setv=(sel,k,v)=>$(sel).style.setProperty(k,v.toFixed(3));
  $('#edNum').textContent=Math.round(100*n);setv('#edRing','--o',1-n);setv('#edStamp','--s',seg(p,.2,.27));
- setv('#edPast','--r',seg(p,-.1,.1));setv('#edpath','--d',seg(p,.25,.58));setv('#edNow','--r',seg(p,.48,.64));setv('#edPillars','--q',seg(p,.64,.84))};
+ setv('#edPast','--r',seg(p,-.1,.1));setv('#edpath','--d',seg(p,.25,.58));setv('#edNow','--r',seg(p,.48,.64));setv('#edVenn','--q',seg(p,.64,.84))};
+
+/* statistics: the log becomes KPIs and charts (invented sample data) */
+(()=>{const DAY=[38,52,47,61,55,18,12],HR=[2,4,12,30,44,26,18,22,35,40,20,6],OK=247,NO=26,EX=10,TOT=OK+NO+EX;
+const dc=$('#dashc'),g=dc.getContext('2d');
+SC.stats=(p)=>{const k=seg(p,.18,.6),setk=(id,v,sub)=>{const e=$(id);e.firstElementChild.textContent=Math.round(v*k);e.lastElementChild.textContent=k>.98?sub:''};
+ $$('.si').forEach((e,i)=>e.style.setProperty('--r',seg(p,.04+i*.08,.2+i*.08).toFixed(3)));
+ setk('#kTot',TOT,'');setk('#kOk',OK,Math.round(100*OK/TOT)+'%');setk('#kNo',NO,Math.round(100*NO/TOT)+'%');setk('#kEx',EX,Math.round(100*EX/TOT)+'%');
+ const ro=seg(p,.62,.75),rate=Math.round(100*(NO+EX)/TOT);$('#rate').style.setProperty('--ro',ro.toFixed(3));
+ $('#rateTxt').textContent=T('Refusal rate: above 5%, worth a look','Tasso di rifiuto: sopra il 5%, da controllare');$('#rateNum').textContent=Math.round(rate*ro)+'%';
+ const f=fit(dc),w=f.w,h=f.h;g.setTransform(f.d,0,0,f.d,0,0);g.clearRect(0,0,w,h);g.font='11px "Instrument Sans",sans-serif';g.textBaseline='alphabetic';
+ const gw=w/3-14,top=22,bot=h-22,ch=bot-top,lab=['Passes per day','Status','Passes by hour'],labIt=['Passaggi al giorno','Stato','Passaggi per ora'];
+ for(let c=0;c<3;c++){const x0=c*(gw+21);g.fillStyle='#93A39B';g.textAlign='left';g.fillText(T(lab[c],labIt[c]),x0,12);
+  const e=seg(p,.35+c*.1,.65+c*.1);
+  if(c===0){const bw=gw/7;DAY.forEach((v,i)=>{const bh=ch*v/70*e;g.fillStyle=i===3?'#C6F94A':'#3A4A44';g.fillRect(x0+i*bw+2,bot-bh,bw-4,bh)});}
+  else if(c===1){const parts=[[OK,'#C6F94A'],[NO,'#FFB35E'],[EX,'#FF6B5E']];let y=bot;parts.forEach(([v,col])=>{const bh=ch*v/TOT*e;g.fillStyle=col;g.fillRect(x0+gw*.2,y-bh,gw*.6,bh);y-=bh})}
+  else{const bw=gw/12;HR.forEach((v,i)=>{const bh=ch*v/50*e;g.fillStyle=i===4?'#C6F94A':'#3A4A44';g.fillRect(x0+i*bw+1,bot-bh,bw-2,bh)});}
+  g.fillStyle='#26302C';g.fillRect(x0,bot,gw,1)}
+};})();
+
+/* gallery videos: play only while on screen, and not at all with reduced motion */
+(()=>{const vs=$$('.shot video');if(!vs.length)return;
+ if(REDUCED){vs.forEach(v=>{v.removeAttribute('autoplay');v.pause()});return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.2});vs.forEach(v=>io.observe(v))})();

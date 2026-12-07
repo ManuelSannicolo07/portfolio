@@ -46,6 +46,7 @@
 			</div>
 		</div>
 		<div id="cur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+		<div id="screen" aria-hidden="true"></div>
 		<header>
 			<div class="bar">
 				<strong>MS</strong>
@@ -117,10 +118,11 @@
 							</p>
 						</div>
 						<div class="edpath" id="edpath">
-							<div class="edcol" id="edPast">
+							<div class="edcol past" id="edPast">
 								<span class="when" data-it="Prima">Before</span>
 								<h3 class="edname" data-it="Marconi">Marconi</h3>
 								<p
+									class="small"
 									data-it="ITT Guglielmo Marconi, Rovereto. Informatica e Big Data.">
 									ITT Guglielmo Marconi, Rovereto. Computer Science and Big
 									Data.
@@ -148,7 +150,7 @@
 									>
 								</div>
 								<p
-									class="dim"
+									class="dim small"
 									data-it="Programmazione, sviluppo web, database, sistemi e gestione dei dati.">
 									Programming, web development, databases, systems and data
 									management.
@@ -164,7 +166,7 @@
 								</ul>
 								<p>
 									<span class="ph" data-it="Da aggiungere: anni"
-										>To add: years</span
+										>2021 - 2026</span
 									>
 								</p>
 							</div>
@@ -172,26 +174,49 @@
 								<span class="when" data-it="Adesso">Now</span>
 								<h3 class="edname" data-it="Sapienza">Sapienza</h3>
 								<p
-									data-it="Università di Roma. Applied Computer Science and Artificial Intelligence, un corso di laurea in inglese.">
-									University of Rome. Applied Computer Science and Artificial
-									Intelligence, a degree taught in English.
+									class="degree"
+									data-it="Applied Computer Science and Artificial Intelligence">
+									Applied Computer Science and Artificial Intelligence
 								</p>
-								<div class="pillars" id="edPillars">
-									<span class="pl" style="--dx: -70px"
-										><span data-it="Informatica">Computer science</span></span
-									><span class="pl" style="--dx: 0px"
-										><span data-it="Matematica">Mathematics</span></span
-									><span class="pl" style="--dx: 70px"
-										><span data-it="Intelligenza artificiale"
-											>Artificial intelligence</span
-										></span
-									>
+								<p
+									class="dim"
+									data-it="Università di Roma. Un corso di laurea in inglese che combina informatica, matematica e intelligenza artificiale.">
+									University of Rome. A degree taught in English that combines
+									computer science, mathematics and artificial intelligence.
+								</p>
+								<div class="venn" id="edVenn">
+									<svg viewBox="0 0 260 230" aria-hidden="true">
+										<circle class="c1" cx="130" cy="80" r="62" />
+										<circle class="c2" cx="92" cy="146" r="62" />
+										<circle class="c3" cx="168" cy="146" r="62" />
+										<circle class="core" cx="130" cy="124" r="6" />
+									</svg>
+									<ul class="vl">
+										<li class="v1">
+											<span data-it="Informatica">Computer science</span>
+										</li>
+										<li class="v2">
+											<span data-it="Matematica">Mathematics</span>
+										</li>
+										<li class="v3">
+											<span data-it="Intelligenza artificiale"
+												>Artificial intelligence</span
+											>
+										</li>
+									</ul>
 								</div>
 								<p
-									class="dim edclose"
+									class="edclose"
 									data-it="Quello che imparo cerco di applicarlo in progetti concreti. Il resto del sito li racconta.">
 									I try to apply what I learn in real projects. The rest of this
 									site shows them.
+								</p>
+								<p>
+									<span
+										class="ph"
+										data-it="Da aggiungere: anno, corsi principali, esami"
+										>To add: year of study, main courses, exams</span
+									>
 								</p>
 							</div>
 						</div>
@@ -212,6 +237,27 @@
 						<div id="regRow"><span>AB105CD</span><span></span></div>
 						<div><span>LM730NP</span><span></span></div>
 						<span class="verdictbig" id="decision"></span>
+					</div>
+					<div class="logpanel" id="logpanel">
+						<span data-it="Registro accessi">Access log</span>
+						<div class="lrow new">
+							<span id="lplate">AB105CD</span><span id="lstat"></span
+							><span id="levt"></span>
+						</div>
+						<div class="lrow">
+							<span>EF482GH</span><span data-it="autorizzato">authorized</span
+							><span data-it="uscita">exit</span>
+						</div>
+						<div class="lrow">
+							<span>LM730NP</span
+							><span data-it="non autorizzato">not authorized</span
+							><span data-it="entrata">entry</span>
+						</div>
+						<div class="lbars" id="lbars">
+							<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+							><i></i><i></i><i></i>
+						</div>
+						<small data-it="Dati di esempio">Sample data</small>
 					</div>
 					<p
 						id="nogl"
@@ -242,6 +288,98 @@
 							<h3 id="pTitle"></h3>
 							<p id="pText" aria-live="polite"></p>
 							<div class="rail" id="pRail"></div>
+						</div>
+					</div>
+					<div class="shade"></div>
+				</div>
+			</section>
+			<section class="ch" id="stats" data-hold="1.7">
+				<div class="pin">
+					<div class="inner">
+						<div class="sthead">
+							<h2 data-it="Ogni passaggio viene registrato">
+								Every pass is recorded
+							</h2>
+							<p
+								class="dim"
+								data-it="Ogni transito viene salvato nel database con targa, orario, esito ed evento. Il pannello web trasforma lo storico in statistiche.">
+								Each transit is saved in the database with plate, time, result
+								and entry or exit. The web dashboard turns that history into
+								statistics.
+							</p>
+						</div>
+						<div class="stgrid">
+							<ul class="slist">
+								<li class="si">
+									<b data-it="Registro accessi">Access log</b
+									><span
+										class="dim"
+										data-it="I passaggi autorizzati di oggi, con entrate e uscite, il proprietario e il ruolo di ogni targa."
+										>Today’s authorized passes, entries and exits, with the
+										owner and role of each plate.</span
+									>
+								</li>
+								<li class="si">
+									<b data-it="Storico">History</b
+									><span
+										class="dim"
+										data-it="Tutti i passaggi, autorizzati, rifiutati o scaduti, filtrabili per data, targa, stato, nome o ruolo."
+										>Every pass, authorized, refused or expired, filtered by
+										date, plate, status, name or role.</span
+									>
+								</li>
+								<li class="si">
+									<b data-it="Esportazione CSV">CSV export</b
+									><span
+										class="dim"
+										data-it="Lo storico filtrato si scarica in CSV, pronto per Excel o Google Sheets."
+										>The filtered history downloads as a CSV file, ready for
+										Excel or Google Sheets.</span
+									>
+								</li>
+								<li class="si">
+									<b data-it="Analytics">Analytics</b
+									><span
+										class="dim"
+										data-it="KPI e grafici su un periodo a scelta: passaggi al giorno, ripartizione per stato, ore di punta, targhe più frequenti."
+										>KPIs and charts over a chosen period: passes per day,
+										status split, busiest hours, most frequent plates.</span
+									>
+								</li>
+							</ul>
+							<div class="dash" id="dash">
+								<div class="kpis">
+									<div class="kpi" id="kTot">
+										<b>0</b><span data-it="Passaggi totali">Total passes</span
+										><small></small>
+									</div>
+									<div class="kpi" id="kOk">
+										<b>0</b><span data-it="Autorizzati">Authorized</span
+										><small></small>
+									</div>
+									<div class="kpi" id="kNo">
+										<b>0</b><span data-it="Non autorizzati">Not authorized</span
+										><small></small>
+									</div>
+									<div class="kpi" id="kEx">
+										<b>0</b><span data-it="Targhe scadute">Expired plates</span
+										><small></small>
+									</div>
+								</div>
+								<div class="rate" id="rate">
+									<span id="rateTxt"></span><b id="rateNum">0%</b>
+								</div>
+								<canvas
+									id="dashc"
+									role="img"
+									aria-label="Sample charts: passes per day, split by status, and passes by hour"></canvas
+								><small
+									class="dim"
+									data-it="Dati di esempio, non passaggi reali. Il tasso di rifiuto diventa arancione tra il 5% e il 20% dei passaggi."
+									>Sample data, not real passes. Refusal rate turns orange
+									between 5% and 20% of passes.</small
+								>
+							</div>
 						</div>
 					</div>
 					<div class="shade"></div>
@@ -429,9 +567,7 @@ HERE maps and geographic databases
 									page.
 								</p>
 								<p>
-									<span class="ph" data-it="Da completare: ruolo e date"
-										>To fill in: role and dates</span
-									>
+									<span class="dim" data-it="web scraper: tirocinio 2025">web scraper: internship 2025</span>
 								</p>
 							</div>
 							<div class="mapwrap">
@@ -529,10 +665,9 @@ HERE maps and geographic databases
 								<b>B</b
 								><span
 									data-it="È una struttura dati aggiuntiva che permette di trovare le righe senza leggere tutta la tabella."
-									>It is an extra data structure that lets the database find
-									rows without scanning the whole table.</span
-								>
-							</button>
+									>It is an extra data structure that lets the database find rows without scanning the whole table.</span
+								></button
+							>
 						</div>
 						<p id="verdict" aria-live="polite"></p>
 						<div class="mods">
@@ -630,9 +765,7 @@ HERE maps and geographic databases
 							</div>
 						</div>
 						<p>
-							<span class="ph" data-it="Da completare: periodo e piattaforme"
-								>To fill in: dates and platforms</span
-							>
+							<span class="dim" data-it="Da ottobre a novembre 2026: Outlier, Alligner">October 2026 - November 2026: Outlier, Alligner</span>
 						</p>
 					</div>
 					<div class="shade"></div>
@@ -677,7 +810,7 @@ HERE maps and geographic databases
 							<div class="cred">
 								<div class="face">
 									<b data-it="CCNA">CCNA</b
-									><span class="org" data-it="Cisco">Cisco Networking Academy</span
+									><span class="org" data-it="Cisco">Cisco</span
 									><span
 										class="sk"
 										data-it="Reti, connettività IP, basi di sicurezza"
@@ -688,8 +821,8 @@ HERE maps and geographic databases
 							<div class="cred">
 								<div class="face">
 									<b data-it="Linux Essentials">Linux Essentials</b
-									><span class="org" data-it="Cisco"
-										>Cisco Networking Academy</span
+									><span class="org" data-it="Ente da confermare"
+										>Issuer to confirm</span
 									><span class="sk" data-it="Riga di comando, file, permessi"
 										>Command line, files, permissions</span
 									>
@@ -698,8 +831,8 @@ HERE maps and geographic databases
 							<div class="cred">
 								<div class="face">
 									<b data-it="EUCIP IT Administrator">EUCIP IT Administrator</b
-									><span class="org" data-it="AICA"
-										>AICA</span
+									><span class="org" data-it="AICA, da confermare"
+										>AICA, to confirm</span
 									><span
 										class="sk"
 										data-it="Hardware, sistemi operativi, LAN, sicurezza"
@@ -710,8 +843,8 @@ HERE maps and geographic databases
 							<div class="cred">
 								<div class="face">
 									<b data-it="ICDL Standard">ICDL Standard</b
-									><span class="org" data-it="AICA"
-										>AICA</span
+									><span class="org" data-it="ICDL, da confermare"
+										>ICDL, to confirm</span
 									><span
 										class="sk"
 										data-it="Documenti, fogli di calcolo, strumenti online"
@@ -722,8 +855,8 @@ HERE maps and geographic databases
 							<div class="cred">
 								<div class="face">
 									<b data-it="Tedesco B1">German B1</b
-									><span class="org" data-it="Goethe"
-										>Goethe</span
+									><span class="org" data-it="Ente da aggiungere"
+										>Issuer to add</span
 									><span class="sk" data-it="Comunicazione quotidiana"
 										>Everyday communication</span
 									>
@@ -735,16 +868,6 @@ HERE maps and geographic databases
 									><span class="org" data-it="Grafigata">Grafigata</span
 									><span class="sk" data-it="Composizione, tipografia, colore"
 										>Composition, typography, color</span
-									>
-								</div>
-							</div>
-							<div class="cred">
-								<div class="face">
-									<b data-it="Link agli attestati">Credential links</b
-									><span
-										class="sk"
-										data-it="Se li mandi, ogni carta diventa cliccabile."
-										>Send them and each card becomes clickable.</span
 									>
 								</div>
 							</div>
@@ -860,7 +983,7 @@ HERE maps and geographic databases
 								class="shot"
 								style="--w: min(300px, 68vw); --h: min(400px, 52vh)">
 								<div class="img">
-									<svg
+									<!-- <svg
 										viewBox="0 0 400 300"
 										preserveAspectRatio="xMidYMid slice"
 										aria-hidden="true">
@@ -871,8 +994,9 @@ HERE maps and geographic databases
 											fill="#8C6E54" />
 										<path
 											d="M0 250Q120 200 220 255T400 235V300H0Z"
-											fill="#3F4A3C" /></svg
-									><span data-it="Foto da aggiungere">Photo to add</span>
+											fill="#3F4A3C" /></svg> -->
+                      <img src="img/me.jpeg" alt="" onerror="this.classList.add(\'fail\')">
+									<span data-it="Foto da aggiungere">Photo to add</span>
 								</div>
 								<figcaption data-it="Io. Qui va un ritratto.">
 									Me. A portrait goes here.
@@ -882,7 +1006,7 @@ HERE maps and geographic databases
 								class="shot"
 								style="--w: min(560px, 80vw); --h: min(370px, 46vh)">
 								<div class="img">
-									<svg
+									<!-- <svg
 										viewBox="0 0 400 300"
 										preserveAspectRatio="xMidYMid slice"
 										aria-hidden="true">
@@ -893,8 +1017,10 @@ HERE maps and geographic databases
 											fill="#4E6E81" />
 										<path
 											d="M0 250Q120 208 220 255T400 235V300H0Z"
-											fill="#22333B" /></svg
-									><span data-it="Foto da aggiungere">Photo to add</span>
+											fill="#22333B" /></svg> -->
+
+                      <video src="img/valencia.mp4" autoplay muted loop playsinline preload="metadata" onerror="this.classList.add('fail')"></video>
+									<span data-it="Foto da aggiungere">Photo to add</span>
 								</div>
 								<figcaption
 									data-it="Viaggiare: posti nuovi, punti di vista nuovi.">
@@ -910,29 +1036,7 @@ HERE maps and geographic databases
 								class="shot"
 								style="--w: min(340px, 70vw); --h: min(440px, 56vh)">
 								<div class="img">
-									<svg
-										viewBox="0 0 400 300"
-										preserveAspectRatio="xMidYMid slice"
-										aria-hidden="true">
-										<rect width="400" height="300" fill="#E0A878" />
-										<circle cx="200" cy="116" r="38" fill="#F3EBDD" />
-										<path
-											d="M0 188L110 138L210 200L300 148L400 190V300H0Z"
-											fill="#A4553A" />
-										<path
-											d="M0 250Q120 216 220 255T400 235V300H0Z"
-											fill="#47261E" /></svg
-									><span data-it="Foto da aggiungere">Photo to add</span>
-								</div>
-								<figcaption data-it="Conoscere persone.">
-									Meeting people.
-								</figcaption>
-							</figure>
-							<figure
-								class="shot"
-								style="--w: min(460px, 76vw); --h: min(300px, 40vh)">
-								<div class="img">
-									<svg
+									<!-- <svg
 										viewBox="0 0 400 300"
 										preserveAspectRatio="xMidYMid slice"
 										aria-hidden="true">
@@ -944,15 +1048,43 @@ HERE maps and geographic databases
 										<path
 											d="M0 250Q120 224 220 255T400 235V300H0Z"
 											fill="#2F3B2A" /></svg
-									><span data-it="Foto da aggiungere">Photo to add</span>
+									> -->
+
+
+                  <span data-it="Foto da aggiungere">Photo to add</span>
 								</div>
 								<figcaption data-it="Allenarmi.">Training.</figcaption>
 							</figure>
 							<figure
 								class="shot"
+								style="--w: min(460px, 76vw); --h: min(300px, 40vh)">
+								<div class="img">
+									<!-- <svg
+										viewBox="0 0 400 300"
+										preserveAspectRatio="xMidYMid slice"
+										aria-hidden="true">
+										<rect width="400" height="300" fill="#E0A878" />
+										<circle cx="200" cy="116" r="38" fill="#F3EBDD" />
+										<path
+											d="M0 188L110 138L210 200L300 148L400 190V300H0Z"
+											fill="#A4553A" />
+										<path
+											d="M0 250Q120 216 220 255T400 235V300H0Z"
+											fill="#47261E" /></svg
+									> -->
+
+                  <img src="img/job_meeting.jpg" alt="" onerror="this.classList.add(\'fail\')">
+                  <span data-it="Foto da aggiungere">Photo to add</span>
+								</div>
+								<figcaption data-it="Conoscere persone.">
+									Meeting people.
+								</figcaption>
+							</figure>
+							<figure
+								class="shot"
 								style="--w: min(380px, 72vw); --h: min(380px, 50vh)">
 								<div class="img">
-									<svg
+									<!-- <svg
 										viewBox="0 0 400 300"
 										preserveAspectRatio="xMidYMid slice"
 										aria-hidden="true">
@@ -964,7 +1096,11 @@ HERE maps and geographic databases
 										<path
 											d="M0 250Q120 232 220 255T400 235V300H0Z"
 											fill="#35293F" /></svg
-									><span data-it="Foto da aggiungere">Photo to add</span>
+									> -->
+
+                  <img src="img/sofia.jpeg" alt="" onerror="this.classList.add(\'fail\')">
+                  
+                  <span data-it="Foto da aggiungere">Photo to add</span>
 								</div>
 								<figcaption data-it="Sofia, dove ho lavorato con HERE.">
 									Sofia, where I worked with HERE.
@@ -1006,6 +1142,13 @@ HERE maps and geographic databases
 								target="_blank"
 								rel="noopener"
 								>Instagram @manuel_sannicolo</a
+							>
+              <a
+								class="btn"
+								href="https://github.com/ManuelSannicolo07"
+								target="_blank"
+								rel="noopener"
+								>Github</a
 							>
 						</div>
 						<p style="font-size: 13px">Manuel Sannicolò, 2026</p>
