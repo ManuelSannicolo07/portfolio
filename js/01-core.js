@@ -1,3 +1,4 @@
+window.__errs=[];addEventListener('error',e=>{__errs.push(((e.message||'')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')).slice(0,140))});
 /* Scroll engine: stacked chapters, scroll progress, shared helpers. */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=v=>v<0?0:v>1?1:v, lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t), seg=(p,a,b)=>ease(clamp((p-a)/(b-a)));

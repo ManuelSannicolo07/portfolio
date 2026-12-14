@@ -331,3 +331,7 @@ body{background:var(--bg) var(--tex) 0 0/1536px;image-rendering:pixelated}
 /* the pixel texture must not make photos or canvases blocky (image-rendering is inherited) */
 img,video,canvas,svg{image-rendering:auto}
 #motion{font-size:12px}
+
+.mnote{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;background:rgba(10,13,12,.95);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:13px}
+.mnote span{flex:1}.mnote .x{padding:4px 9px;background:none;border-color:var(--line);color:var(--ink)}
+#dbg{position:fixed;left:6px;top:64px;z-index:99999;margin:0;padding:8px;max-width:calc(100% - 12px);white-space:pre-wrap;word-break:break-all;background:rgba(0,0,0,.85);color:#C6F94A;font:11px/1.4 ui-monospace,monospace;pointer-events:none}

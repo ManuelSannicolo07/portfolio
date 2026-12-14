@@ -56,3 +56,13 @@ if(location.hash)setTimeout(()=>goTo(location.hash.slice(1),0,false),60);
 let prev=performance.now();
 (function loop(t){const dt=Math.min(.05,Math.max(0,(t-prev)/1000));prev=t;
  try{frame(t,dt);cursor()}catch(e){console.error(e)}requestAnimationFrame(loop)})(prev);
+
+/* if motion is off only because of the device setting, say so and offer to turn it on */
+if(REDUCED&&MP===null){const n=document.createElement('div');n.className='mnote';
+ n.innerHTML='<span></span><button type="button" class="go"></button><button type="button" class="x" aria-label="Close">×</button>';
+ const set=()=>{n.firstChild.textContent=T('Animations are off because your device asks for reduced motion.','Le animazioni sono spente perché il dispositivo chiede di ridurre il movimento.');$('.go',n).textContent=T('Turn on','Attiva')};
+ n.querySelector('.go').onclick=()=>{try{localStorage.setItem('motion','on')}catch(e){}location.reload()};
+ n.querySelector('.x').onclick=()=>n.remove();document.body.append(n);set();$$('[data-lang]').forEach(b=>b.addEventListener('click',set))}
+/* ?debug shows what the browser reports, to diagnose a device */
+if(/[?&]debug/.test(location.search)){const d=document.createElement('pre');d.id='dbg';document.body.append(d);
+ setInterval(()=>{d.textContent=['reduced '+REDUCED+' (saved '+MP+')','flat '+flat,'size '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio,'scrollY '+Math.round(scrollY),'chapters '+chapters.length+' h '+document.documentElement.scrollHeight,'sticky '+(CSS.supports&&CSS.supports('position','sticky')),'errors '+(window.__errs.length?window.__errs.join(' | '):'none'),navigator.userAgent.slice(0,90)].join('\n')},500)}
