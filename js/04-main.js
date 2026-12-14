@@ -35,6 +35,10 @@ function cursor(){if(!cb)return;const el=document.elementFromPoint(mx,my),l=el&&
  if(l){const r=l.getBoundingClientRect();to={x:r.left-6,y:r.top-6,w:r.width+12,h:r.height+12}}
  for(const k in to)cb[k]+=(to[k]-cb[k])*.25;cu.style.transform=`translate(${cb.x}px,${cb.y}px)`;cu.style.width=cb.w+'px';cu.style.height=cb.h+'px'}
 
+/* motion toggle: reloads so every scene starts in the chosen mode */
+{const mb=$('#motion');mb.setAttribute('aria-pressed',String(!REDUCED));
+ mb.onclick=()=>{try{localStorage.setItem('motion',REDUCED?'on':'off')}catch(e){}location.reload()}}
+
 /* boot */
 let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
 history.scrollRestoration&&(history.scrollRestoration='manual');

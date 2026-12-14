@@ -1,7 +1,10 @@
 /* Scroll engine: stacked chapters, scroll progress, shared helpers. */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=v=>v<0?0:v>1?1:v, lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t), seg=(p,a,b)=>ease(clamp((p-a)/(b-a)));
-const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* motion: follows the system setting by default; the Motion button lets a visitor override it (saved in this browser) */
+let MP=null;try{MP=localStorage.getItem('motion')}catch(e){}
+const REDUCED=MP==='on'?false:MP==='off'?true:matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.toggle('rm',REDUCED);
 let lang='en'; const T=(en,it)=>lang==='it'?it:en;
 const SC={};            // scene renderers, keyed by chapter id: fn(progress, info, time)
 let flat=false, VH=innerHeight, chapters=[];

@@ -281,7 +281,7 @@ nav a:hover{color:var(--ink)}nav a.on{color:var(--bg);background:var(--lime)}
 .flat #maps .herebody{min-height:520px}
 .flat .shade,.flat #cur{display:none}
 .flat .strip{width:auto;flex-wrap:wrap;transform:none!important;justify-content:center}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro{display:none}}
+.rm *{animation:none!important;transition:none!important}.rm #intro{display:none}
 
 /* plates: access log overlay and statistics chapter */
 .logpanel{position:absolute;right:18px;top:28%;width:min(330px,72%);background:rgba(9,13,12,.92);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font:13px/1.8 var(--mono);opacity:0;pointer-events:none}
@@ -327,3 +327,7 @@ body{background:var(--bg) var(--tex) 0 0/1536px;image-rendering:pixelated}
 .shot .img{background:#D5CDBE}
 .shot .img .fail{display:none}
 .shot .img:has(img:not(.fail),video:not(.fail),svg)>span{display:none}
+
+/* the pixel texture must not make photos or canvases blocky (image-rendering is inherited) */
+img,video,canvas,svg{image-rendering:auto}
+#motion{font-size:12px}
